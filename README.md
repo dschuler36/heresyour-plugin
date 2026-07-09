@@ -1,15 +1,14 @@
-# heresyour — Claude Code plugin
+# heresyour — agent skill (Claude Code · Codex · any SKILL.md harness)
 
-The [heresyour.site](https://heresyour.site) skill for Claude Code. Turn an HTML
-file (report, dashboard, presentation) into a clean, shareable live link in ~2
-seconds — no servers, no Git pushes, no "right-click to open in Chrome"
-explanations.
+The [heresyour.site](https://heresyour.site) skill. Turn an HTML file (report,
+dashboard, presentation) into a clean, shareable live link in ~2 seconds — no
+servers, no Git pushes, no "right-click to open in Chrome" explanations.
 
-Once installed, just tell Claude Code to **"ship it"**, **"share this"**, or
+Once installed, just tell your agent to **"ship it"**, **"share this"**, or
 **"make me a link"** for any HTML you've generated, and it will publish it via
 the `npx heresyour` CLI and hand you back a `https://heresyour.site/<slug>` URL.
 
-## Install
+## Install — Claude Code
 
 ```
 /plugin marketplace add dschuler36/heresyour-plugin
@@ -22,6 +21,20 @@ Or from the CLI:
 claude plugin marketplace add dschuler36/heresyour-plugin
 claude plugin install heresyour@heresyour-marketplace
 ```
+
+## Install — Codex / other harnesses
+
+Codex reads skills from `~/.agents/skills/` (or `.agents/skills/` inside a repo).
+Drop the same `SKILL.md` there — no plugin manifest needed:
+
+```bash
+mkdir -p ~/.agents/skills/heresyour
+curl -sL https://raw.githubusercontent.com/dschuler36/heresyour-plugin/main/.agents/skills/heresyour/SKILL.md \
+  -o ~/.agents/skills/heresyour/SKILL.md
+```
+
+Then invoke it in Codex with `/skills` or `$heresyour`. Any other harness that
+follows the SKILL.md convention loads it the same way.
 
 ## Auth
 
@@ -37,11 +50,16 @@ keys**, then either:
 ## What's in here
 
 ```
-.claude-plugin/marketplace.json      # the marketplace catalog
-plugins/heresyour/                    # the heresyour plugin
-  .claude-plugin/plugin.json          # plugin manifest
-  skills/heresyour/SKILL.md           # the skill Claude Code loads
+.claude-plugin/marketplace.json                # Claude Code marketplace catalog
+plugins/heresyour/                             # the Claude Code plugin
+  .claude-plugin/plugin.json                   # plugin manifest
+  skills/heresyour/SKILL.md                    # skill (Claude Code plugin layout)
+.agents/skills/heresyour/SKILL.md              # skill (Codex / .agents layout)
 ```
+
+The two `SKILL.md` files are byte-for-byte identical — one lives in each
+ecosystem's native path. **When you edit the skill, update both** (and bump
+`version` in `plugin.json` so Claude Code users get the update).
 
 ## License
 
