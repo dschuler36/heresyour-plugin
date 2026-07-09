@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "heresyour-marketplace",
+  "owner": {
+    "name": "David Schuler"
+  },
+  "description": "The heresyour.site skill for Claude Code — turn an HTML file into a shareable live link.",
+  "plugins": [
+    {
+      "name": "heresyour",
+      "source": "./plugins/heresyour",
+      "description": "Ship a folder of HTML (or a single .html file) as a live heresyour.site link via the npx heresyour CLI.",
+      "keywords": ["html", "share", "publish", "link", "hosting"],
+      "category": "productivity",
+      "homepage": "https://heresyour.site",
+      "license": "MIT"
+    }
+  ]
+}

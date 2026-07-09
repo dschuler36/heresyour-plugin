@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin.json",
+  "name": "heresyour",
+  "description": "Publish HTML as a live, shareable heresyour.site link via the npx heresyour CLI.",
+  "version": "1.0.0",
+  "author": {
+    "name": "David Schuler"
+  },
+  "homepage": "https://heresyour.site",
+  "license": "MIT"
+}
